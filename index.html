@@ -647,11 +647,13 @@
           <a href="https://linkedin.com/in/syed-tansheed" target="_blank" rel="noopener">↗ linkedin.com/in/syed-tansheed</a>
         </div>
       </div>
-      <form onsubmit="event.preventDefault(); window.location.href='mailto:syedtansheed@gmail.com?subject=' + encodeURIComponent('Portfolio contact from ' + document.getElementById('cname').value) + '&body=' + encodeURIComponent(document.getElementById('cmsg').value + '\n\n— ' + document.getElementById('cemail').value);">
-        <input id="cname" type="text" placeholder="Your name" required>
-        <input id="cemail" type="email" placeholder="Your email" required>
-        <textarea id="cmsg" placeholder="Message" required></textarea>
-        <button type="submit">Send message</button>
+      <form id="contactForm" action="https://formspree.io/f/xoedbrod" method="POST">
+        <input id="cname" name="name" type="text" placeholder="Your name" required>
+        <input id="cemail" name="email" type="email" placeholder="Your email" required>
+        <textarea id="cmsg" name="message" placeholder="Message" required></textarea>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px;" aria-hidden="true">
+        <button type="submit" id="cbtn">Send message</button>
+        <p id="cstatus" class="mono" role="status" aria-live="polite" style="margin:0; font-size:13px; min-height:18px;"></p>
       </form>
     </div>
   </section>
@@ -708,6 +710,36 @@
   }
 
   typeLine();
+
+  const cform = document.getElementById('contactForm');
+  const cbtn = document.getElementById('cbtn');
+  const cstatus = document.getElementById('cstatus');
+  cform.addEventListener('submit', async function(e){
+    e.preventDefault();
+    cbtn.disabled = true;
+    cbtn.textContent = 'Sending...';
+    cstatus.style.color = 'var(--paper-dim)';
+    cstatus.textContent = '';
+    try{
+      const res = await fetch(cform.action, {
+        method: 'POST',
+        body: new FormData(cform),
+        headers: { 'Accept': 'application/json' }
+      });
+      if(res.ok){
+        cform.reset();
+        cstatus.style.color = 'var(--teal)';
+        cstatus.textContent = 'Thanks! Your message has been sent.';
+      } else {
+        throw new Error('failed');
+      }
+    } catch(err){
+      cstatus.style.color = '#e5686b';
+      cstatus.textContent = 'Something went wrong. Please email syedtansheed@gmail.com directly.';
+    }
+    cbtn.disabled = false;
+    cbtn.textContent = 'Send message';
+  });
 </script>
 
 </body>
