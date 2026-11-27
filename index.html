@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syed Tansheed — ML &amp; AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d1720;
+    --panel:#12202c;
+    --panel-alt:#0f1b25;
+    --line:#25404f;
+    --line-soft:#1c313d;
+    --paper:#eef1ef;
+    --paper-dim:#a9b7bd;
+    --amber:#e3a13c;
+    --teal:#5fa39a;
+    --radius:3px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber); color:var(--ink);}
+
+  a{color:inherit;}
+
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  /* faint blueprint grid on the whole page */
+  .grid-bg{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+  }
+
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  header.top{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(13,23,32,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 28px;
+    max-width:960px;
+    margin:0 auto;
+  }
+  .brand{
+    font-weight:600;
+    font-size:17px;
+    letter-spacing:0.2px;
+  }
+  .brand span{color:var(--amber);}
+  nav.mono{
+    display:flex;
+    gap:22px;
+    font-size:13px;
+    color:var(--paper-dim);
+  }
+  nav.mono a{
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  nav.mono a:hover{color:var(--paper); border-color:var(--amber);}
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .hero{
+    padding:96px 0 72px;
+  }
+  .terminal{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--panel);
+    overflow:hidden;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.15);
+  }
+  .terminal-bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 14px;
+    border-bottom:1px solid var(--line);
+    background:var(--panel-alt);
+  }
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--line);}
+  .terminal-bar .mono{margin-left:10px; font-size:12px; color:var(--paper-dim);}
+  .terminal-body{
+    padding:26px 28px 32px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:15px;
+    min-height:190px;
+  }
+  .terminal-body .line{margin:0 0 6px;}
+  .prompt{color:var(--teal);}
+  .cmd{color:var(--paper);}
+  .out{color:var(--paper-dim);}
+  .out strong{color:var(--amber); font-weight:600;}
+  #cursor{
+    display:inline-block;
+    width:8px; height:16px;
+    background:var(--amber);
+    vertical-align:-3px;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero h1{
+    font-size:clamp(34px, 5vw, 52px);
+    margin:36px 0 10px;
+    font-weight:700;
+    letter-spacing:-0.5px;
+  }
+  .hero .role{
+    font-size:18px;
+    color:var(--paper-dim);
+    max-width:56ch;
+  }
+  .hero .role .mono{color:var(--teal);}
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:72px 0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:34px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:14px;
+  }
+  .section-head .num{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--amber);
+    font-size:14px;
+  }
+  .section-head h2{
+    font-size:24px;
+    margin:0;
+    font-weight:600;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+  }
+  .about-grid p{color:var(--paper-dim); margin:0 0 16px; max-width:60ch;}
+  .stat-block{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--panel);
+    padding:20px;
+  }
+  .stat-row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid var(--line-soft);
+    font-size:14px;
+  }
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row .k{color:var(--paper-dim);}
+  .stat-row .v{font-family:'JetBrains Mono', monospace; color:var(--paper);}
+
+  /* ---------- SKILLS ---------- */
+  .skills-panel{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--panel);
+  }
+  .skill-row{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    align-items:center;
+    gap:18px;
+    padding:18px 22px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .skill-row:last-child{border-bottom:none;}
+  .skill-name{
+    font-weight:600;
+    font-size:16px;
+  }
+  .skill-name small{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:400;
+    color:var(--paper-dim);
+    font-size:12px;
+    margin-top:3px;
+  }
+  .meter{
+    height:6px;
+    background:var(--line-soft);
+    border-radius:99px;
+    overflow:hidden;
+    position:relative;
+  }
+  .meter i{
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg, var(--teal), var(--amber));
+    border-radius:99px;
+  }
+  .skill-pct{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--paper-dim);
+    text-align:right;
+  }
+
+  .skill-chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .skill-chips span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    padding:5px 11px;
+    border:1px solid var(--line);
+    border-radius:99px;
+    color:var(--teal);
+  }
+  .cert-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  .cert{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--panel);
+    padding:22px;
+  }
+  .cert h3{margin:0 0 6px; font-size:17px; font-weight:600;}
+  .cert .mono{font-size:12.5px; color:var(--paper-dim);}
+  .cert .score{color:var(--amber); font-size:13px; margin-top:10px; display:block;}
+  .tl-item ul{margin:0; padding-left:18px; color:var(--paper-dim); font-size:14.5px; max-width:62ch;}
+  .tl-item li{margin-bottom:4px;}
+
+  .toolbelt{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:22px;
+  }
+  .toolbelt span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    padding:6px 12px;
+    border:1px solid var(--line);
+    border-radius:99px;
+    color:var(--paper-dim);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .project{
+    background:var(--panel);
+    padding:26px 26px;
+    display:grid;
+    grid-template-columns:34px 1fr;
+    gap:20px;
+    border-bottom:1px solid var(--line-soft);
+    transition:background .15s ease;
+  }
+  .project:last-child{border-bottom:none;}
+  .project:hover{background:var(--panel-alt);}
+  .project .idx{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--amber);
+    font-size:14px;
+    padding-top:2px;
+  }
+  .project h3{
+    margin:0 0 8px;
+    font-size:18px;
+    font-weight:600;
+  }
+  .project p{
+    margin:0 0 12px;
+    color:var(--paper-dim);
+    max-width:66ch;
+    font-size:14.5px;
+  }
+  .project .tags{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .project .tags span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--teal);
+    border:1px solid var(--line);
+    padding:3px 9px;
+    border-radius:99px;
+  }
+
+  /* ---------- EXPERIENCE (sequence, so numbered timeline is warranted) ---------- */
+  .timeline{
+    position:relative;
+    padding-left:26px;
+    border-left:1px solid var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:38px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-31px;
+    top:4px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--ink);
+    border:2px solid var(--amber);
+  }
+  .tl-head{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:6px;
+  }
+  .tl-head h3{margin:0; font-size:17px; font-weight:600;}
+  .tl-head .when{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--paper-dim);
+  }
+  .tl-item p{margin:0; color:var(--paper-dim); font-size:14.5px; max-width:62ch;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--panel);
+    padding:34px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+  }
+  .contact-panel h2{margin:0 0 10px; font-size:24px;}
+  .contact-panel p{color:var(--paper-dim); margin:0 0 22px; max-width:44ch;}
+  .contact-links{display:flex; flex-direction:column; gap:12px;}
+  .contact-links a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px;
+    text-decoration:none;
+    color:var(--paper);
+    padding-bottom:2px;
+    border-bottom:1px dashed var(--line);
+    width:fit-content;
+  }
+  .contact-links a:hover{color:var(--amber); border-color:var(--amber);}
+
+  form{display:flex; flex-direction:column; gap:12px;}
+  form input, form textarea{
+    background:var(--panel-alt);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    color:var(--paper);
+    padding:11px 13px;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:14px;
+  }
+  form input:focus, form textarea:focus{
+    outline:2px solid var(--amber);
+    outline-offset:1px;
+  }
+  form textarea{resize:vertical; min-height:88px;}
+  form button{
+    margin-top:4px;
+    background:var(--amber);
+    color:var(--ink);
+    border:none;
+    border-radius:var(--radius);
+    padding:12px 18px;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:13.5px;
+    cursor:pointer;
+    transition:opacity .15s ease;
+  }
+  form button:hover{opacity:0.88;}
+  form button:focus-visible, a:focus-visible, nav a:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:2px;
+  }
+
+  footer{
+    padding:30px 0 50px;
+    text-align:center;
+    color:var(--paper-dim);
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+  }
+
+  @media (max-width: 720px){
+    nav.mono{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .skill-row{grid-template-columns:1fr; gap:10px; padding:16px;}
+    .cert-list{grid-template-columns:1fr;}
+    .project{grid-template-columns:24px 1fr; padding:20px;}
+    .contact-panel{grid-template-columns:1fr;}
+    .hero{padding:64px 0 48px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #cursor{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header class="top">
+  <div class="topbar">
+    <div class="brand">syed<span>.</span>tansheed</div>
+    <nav class="mono">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#certifications">certs</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot" style="background:#e5686b"></div>
+        <div class="dot" style="background:#e3c23c"></div>
+        <div class="dot" style="background:#5fa39a"></div>
+        <span class="mono">tansheed@dev — zsh</span>
+      </div>
+      <div class="terminal-body" id="termBody"></div>
+    </div>
+
+    <h1>Syed Tansheed</h1>
+    <p class="role">Final-year Computer Science student building machine learning and AI systems with <span class="mono">Python</span>, <span class="mono">Scikit-learn</span>, and <span class="mono">TensorFlow</span>.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <span class="num mono">01</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a final-year Computer Science student focused on Machine Learning and AI engineering. I've built classification, predictive analytics, and sequence-based learning systems, working through data preprocessing, feature engineering, model evaluation, and neural network architectures.</p>
+        <p>My toolkit centres on Python, Scikit-learn, TensorFlow, and Keras, with practical experience in cloud technologies on AWS. I'm interested in building reliable, data-driven ML solutions for real-world engineering problems.</p>
+        <p>Beyond coursework, I serve as President of the NextGen Cloud Club at VIT-AP, where I lead student teams promoting cloud computing and emerging technologies.</p>
+      </div>
+      <div class="stat-block mono">
+        <div class="stat-row"><span class="k">Based in</span><span class="v">Vijayawada, IN</span></div>
+        <div class="stat-row"><span class="k">Studying</span><span class="v">B.Tech CSE, VIT-AP</span></div>
+        <div class="stat-row"><span class="k">Year</span><span class="v">Final year</span></div>
+        <div class="stat-row"><span class="k">Focus</span><span class="v">ML / AI</span></div>
+        <div class="stat-row"><span class="k">Role</span><span class="v">Club President</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <span class="num mono">02</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-panel">
+      <div class="skill-row">
+        <div class="skill-name">Programming<small>Languages</small></div>
+        <div class="skill-chips"><span>Python</span><span>Java</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Machine Learning<small>Core techniques</small></div>
+        <div class="skill-chips"><span>Classification</span><span>Regression</span><span>Ensemble Learning</span><span>Feature Engineering</span><span>Model Evaluation</span><span>Hyperparameter Tuning</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Deep Learning<small>Architectures</small></div>
+        <div class="skill-chips"><span>CNNs</span><span>RNNs</span><span>GRU</span><span>Neural Networks</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Libraries &amp; Frameworks<small>Python ecosystem</small></div>
+        <div class="skill-chips"><span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>TensorFlow</span><span>Keras</span><span>Matplotlib</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Data &amp; Cloud<small>Storage and infrastructure</small></div>
+        <div class="skill-chips"><span>SQL</span><span>AWS</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Dev Tools<small>Workflow</small></div>
+        <div class="skill-chips"><span>Git</span><span>GitHub</span><span>VS Code</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <span class="num mono">03</span>
+      <h2>Projects</h2>
+    </div>
+    <div class="projects">
+      <div class="project">
+        <div class="idx mono">01</div>
+        <div>
+          <h3>Optimizing SPA-FIS for Intrusion Detection Using Genetic Algorithm</h3>
+          <p>Worked with a soft prototype-based autonomous fuzzy inference approach (SPA-FIS) to classify network activity as normal or malicious, then used a Genetic Algorithm to tune the fuzzy system parameters. The optimized model reached 92% accuracy, against 87% claimed for the plain SPA-FIS implementation.</p>
+          <div class="tags"><span>Python</span><span>Fuzzy Logic</span><span>Genetic Algorithm</span></div>
+        </div>
+      </div>
+      <div class="project">
+        <div class="idx mono">02</div>
+        <div>
+          <h3>GRU-Based Rash Driving Detection using VANET</h3>
+          <p>Developed a sequence-based approach to detect rash driving with Gated Recurrent Units. Input sequences use 40 time steps of 0.5 seconds each, representing 20 seconds of driving history, to classify potentially dangerous driving behaviour.</p>
+          <div class="tags"><span>Python</span><span>Deep Learning</span><span>GRU</span><span>VANET</span></div>
+        </div>
+      </div>
+      <div class="project">
+        <div class="idx mono">03</div>
+        <div>
+          <h3>Student Grade Prediction Using Machine Learning</h3>
+          <p>Built a predictive analytics system that estimates student final grades from academic and demographic features. Compared Linear Regression and Random Forest Regression, with preprocessing, exploratory analysis, feature importance, and evaluation using MAE, RMSE, and R-squared.</p>
+          <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Regression</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head">
+      <span class="num mono">04</span>
+      <h2>Experience &amp; Education</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-head">
+          <h3>President — NextGen Cloud Club, VIT-AP</h3>
+          <span class="when mono">Leadership</span>
+        </div>
+        <ul>
+          <li>Led club operations, coordinated technical initiatives, and managed student teams to promote cloud computing and emerging technologies.</li>
+          <li>Contributed to the club's growth and engagement, and to it receiving the Best Club award three years in a row.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <h3>B.Tech, Computer Science — VIT-AP University, Amaravati</h3>
+          <span class="when mono">Aug 2022 — Present</span>
+        </div>
+        <p>Current CGPA: 5.07</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <h3>Intermediate (11th &amp; 12th) — Narayana Amaravathi Junior College, Vijayawada</h3>
+          <span class="when mono">Jun 2020 — Mar 2023</span>
+        </div>
+        <p>Percentage: 74.2%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-head">
+      <span class="num mono">05</span>
+      <h2>Certifications</h2>
+    </div>
+    <div class="cert-list">
+      <div class="cert">
+        <h3>NPTEL — Cloud Computing</h3>
+        <span class="mono">Elite + Gold · Nov 2026 · noc26-cs150</span>
+        <span class="score mono">Score: 94%</span>
+      </div>
+      <div class="cert">
+        <h3>NPTEL — Social Networks</h3>
+        <span class="mono">Elite + Silver · Nov 2026 · noc26-cs135</span>
+        <span class="score mono">Score: 88%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-panel">
+      <div>
+        <h2>Let's talk</h2>
+        <p>Interested in ML, AI, and cloud engineering opportunities. The fastest way to reach me is email.</p>
+        <div class="contact-links">
+          <a href="mailto:syedtansheed@gmail.com">✉ syedtansheed@gmail.com</a>
+          <a href="tel:+919182750867">☎ +91 9182750867</a>
+          <a href="https://github.com/tansheed" target="_blank" rel="noopener">↗ github.com/tansheed</a>
+          <a href="https://linkedin.com/in/syed-tansheed" target="_blank" rel="noopener">↗ linkedin.com/in/syed-tansheed</a>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); window.location.href='mailto:syedtansheed@gmail.com?subject=' + encodeURIComponent('Portfolio contact from ' + document.getElementById('cname').value) + '&body=' + encodeURIComponent(document.getElementById('cmsg').value + '\n\n— ' + document.getElementById('cemail').value);">
+        <input id="cname" type="text" placeholder="Your name" required>
+        <input id="cemail" type="email" placeholder="Your email" required>
+        <textarea id="cmsg" placeholder="Message" required></textarea>
+        <button type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Syed Tansheed — Vijayawada, Andhra Pradesh
+</footer>
+
+<script>
+  const lines = [
+    { prompt: '~', cmd: 'whoami' },
+    { out: 'Syed Tansheed' },
+    { prompt: '~', cmd: 'cat stack.txt' },
+    { out: '<strong>Python</strong> · <strong>Scikit-learn</strong> · <strong>TensorFlow</strong>' },
+    { prompt: '~', cmd: 'echo $STATUS' },
+    { out: 'final-year CSE student, open to ML/AI opportunities' },
+  ];
+
+  const body = document.getElementById('termBody');
+  let li = 0, ci = 0;
+
+  function typeLine(){
+    if(li >= lines.length){
+      const cur = document.createElement('span');
+      cur.id = 'cursor';
+      body.appendChild(cur);
+      return;
+    }
+    const item = lines[li];
+    const p = document.createElement('p');
+    p.className = 'line';
+    body.appendChild(p);
+
+    if(item.cmd !== undefined){
+      const full = item.cmd;
+      function type(){
+        p.innerHTML = '<span class="prompt">' + item.prompt + ' $</span> <span class="cmd">' + full.slice(0, ci) + '</span>';
+        ci++;
+        if(ci <= full.length){
+          setTimeout(type, 38);
+        } else {
+          ci = 0; li++;
+          setTimeout(typeLine, 260);
+        }
+      }
+      type();
+    } else {
+      p.innerHTML = '<span class="out">' + item.out + '</span>';
+      li++;
+      setTimeout(typeLine, 380);
+    }
+  }
+
+  typeLine();
+</script>
+
+</body>
+</html>
